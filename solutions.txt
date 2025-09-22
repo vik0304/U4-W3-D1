@@ -1,0 +1,15 @@
+select * from clienti where nome='Mario'
+
+select nome, cognome from clienti where anno_di_nascita=1982
+
+select count(*) from fatture where iva=20
+
+select * from prodotti where extract(year from data_attivazione)=2017
+
+select * from fatture inner join clienti on id_cliente=numero_cliente where importo<1000
+
+select fornitori.denominazione, fatture.* from fornitori inner join fatture on fornitori.numero_fornitore=fatture.numero_fornitore
+
+select extract(year from data_fattura) as anno, count(*) as totale_fatture from fatture where iva = 20 group by extract(year from data_fattura)
+
+select count (*) as totale_fatture, extract(year from data_fattura), sum(importo) from fatture group by extract(year from data_fattura)
